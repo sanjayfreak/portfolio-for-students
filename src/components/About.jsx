@@ -12,12 +12,8 @@ function Counter({ target, suffix = '+' }) {
     const step = Math.ceil(target / 40)
     const timer = setInterval(() => {
       start += step
-      if (start >= target) {
-        setCount(target)
-        clearInterval(timer)
-      } else {
-        setCount(start)
-      }
+      if (start >= target) { setCount(target); clearInterval(timer) }
+      else setCount(start)
     }, 40)
     return () => clearInterval(timer)
   }, [inView, target])
@@ -27,83 +23,108 @@ function Counter({ target, suffix = '+' }) {
 
 export default function About() {
   const ref = useRef()
-  const inView = useInView(ref, { once: true, amount: 0.2, margin: "0px 0px -100px 0px" })
+  const inView = useInView(ref, { once: true, amount: 0.2, margin: '0px 0px -100px 0px' })
 
   return (
-    <section id="about" className="relative py-28 px-8 md:px-20 bg-bg-primary overflow-hidden">
-      {/* Watermark */}
-      <span className="absolute top-10 right-10 font-playfair font-black text-[160px] text-text-primary opacity-[0.03] select-none leading-none">
-        01
-      </span>
+    <section id="about" style={{ position: 'relative', padding: '80px 7%', backgroundColor: 'var(--bg-primary, #FAFAF8)', overflow: 'hidden' }}>
+      <style>{`
+        .about-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 64px;
+          align-items: center;
+          max-width: 1152px;
+          margin: 0 auto;
+        }
+        .about-photo-wrap { display: flex; justify-content: center; }
+        .about-photo-circle {
+          width: 288px; height: 288px;
+          border-radius: 50%; overflow: hidden;
+          box-shadow: 0 0 0 6px #F59E0B, 0 0 40px rgba(245,158,11,0.4);
+        }
+        @media (max-width: 768px) {
+          .about-grid {
+            grid-template-columns: 1fr;
+            gap: 40px;
+          }
+          .about-photo-circle {
+            width: 220px; height: 220px;
+          }
+        }
+      `}</style>
 
-      <div ref={ref} className="max-w-6xl mx-auto grid md:grid-cols-2 gap-20 items-center">
+      <span style={{
+        position: 'absolute', top: 40, right: 40,
+        fontFamily: '"Playfair Display", serif', fontWeight: 900,
+        fontSize: 160, color: 'currentColor', opacity: 0.03,
+        userSelect: 'none', lineHeight: 1, pointerEvents: 'none',
+      }}>01</span>
 
-        {/* LEFT — Photo */}
+      <div ref={ref} className="about-grid">
+
+        {/* Photo */}
         <motion.div
-          className="flex justify-center"
-          initial={{ opacity: 0, x: -60 }}
-          animate={inView ? { opacity: 1, x: 0 } : {}}
+          className="about-photo-wrap"
+          initial={{ opacity: 0, y: 40 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, ease: 'easeOut' }}
         >
-          <div className="relative">
-            {/* Circle Photo Frame */}
-            <div
-              className="w-72 h-72 md:w-80 md:h-80 rounded-full overflow-hidden"
-              style={{
-                boxShadow: '0 0 0 6px #F59E0B, 0 0 40px rgba(245,158,11,0.4)'
-              }}
-            >
-              {/* Replace this div with your photo */}
-              <div className="w-full h-full bg-gradient-to-br from-amber-100 to-amber-200 flex items-center justify-center">
-                <span className="font-playfair text-8xl font-black text-accent-amber opacity-30">S</span>
+          <div style={{ position: 'relative' }}>
+            <div className="about-photo-circle">
+              <div style={{
+                width: '100%', height: '100%',
+                background: 'linear-gradient(135deg, #FEF3C7, #FDE68A)',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+              }}>
+                <span style={{ fontFamily: '"Playfair Display", serif', fontSize: 80, fontWeight: 900, color: '#F59E0B', opacity: 0.3 }}>S</span>
               </div>
             </div>
 
-            {/* Floating Badge */}
             <motion.div
-              className="absolute -bottom-4 -right-4 glass px-4 py-2.5 rounded-full flex items-center gap-2 shadow-lg"
+              style={{
+                position: 'absolute', bottom: -16, right: -16,
+                background: 'rgba(255,255,255,0.85)', backdropFilter: 'blur(12px)',
+                border: '1px solid rgba(255,255,255,0.5)',
+                padding: '10px 16px', borderRadius: 50,
+                display: 'flex', alignItems: 'center', gap: 8, boxShadow: '0 4px 20px rgba(0,0,0,0.1)',
+              }}
               animate={{ y: [0, -6, 0] }}
               transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
             >
-              <span className="w-2.5 h-2.5 rounded-full bg-accent-green animate-pulse" />
-              <span className="font-manrope text-xs font-semibold text-text-primary">
+              <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#22C55E', display: 'inline-block' }} />
+              <span style={{ fontFamily: 'Manrope, sans-serif', fontSize: 12, fontWeight: 600, color: '#1A1A2E', whiteSpace: 'nowrap' }}>
                 Available for Internship
               </span>
             </motion.div>
 
-            {/* Decorative floating shapes */}
             <motion.div
-              className="absolute -top-6 -left-6 w-16 h-16 rounded-2xl bg-accent-gold opacity-20"
+              style={{ position: 'absolute', top: -24, left: -24, width: 60, height: 60, borderRadius: 16, backgroundColor: '#F59E0B', opacity: 0.2 }}
               animate={{ rotate: [0, 15, 0], scale: [1, 1.1, 1] }}
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
             />
             <motion.div
-              className="absolute -bottom-8 left-10 w-10 h-10 rounded-full bg-accent-green opacity-20"
+              style={{ position: 'absolute', bottom: -32, left: 40, width: 36, height: 36, borderRadius: '50%', backgroundColor: '#22C55E', opacity: 0.2 }}
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
             />
           </div>
         </motion.div>
 
-        {/* RIGHT — Content */}
+        {/* Content — fade+y only, no x-slide on mobile */}
         <motion.div
-          initial={{ opacity: 0, x: 60 }}
-          animate={inView ? { opacity: 1, x: 0 } : {}}
+          initial={{ opacity: 0, y: 40 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, ease: 'easeOut', delay: 0.15 }}
         >
-          {/* Label */}
-          <p className="font-manrope text-accent-amber text-xs font-semibold tracking-[0.3em] uppercase mb-4">
+          <p style={{ fontFamily: 'Manrope, sans-serif', color: '#F59E0B', fontSize: 11, fontWeight: 600, letterSpacing: '0.3em', textTransform: 'uppercase', marginBottom: 16 }}>
             About Me
           </p>
 
-          {/* Heading */}
-          <h2 className="font-playfair font-black text-4xl md:text-5xl text-text-primary leading-tight mb-6">
-            Developer by day,<br />
-            designer by instinct.
+          <h2 style={{ fontFamily: '"Playfair Display", serif', fontWeight: 900, fontSize: 'clamp(28px, 5vw, 48px)', color: '#1A1A2E', lineHeight: 1.2, marginBottom: 24 }}>
+            Developer by day,<br />designer by instinct.
           </h2>
 
-          {/* Bio */}
-          <p className="font-lato text-text-secondary text-lg leading-relaxed mb-8">
+          <p style={{ fontFamily: 'Lato, sans-serif', color: '#6B7280', fontSize: 'clamp(14px, 2.5vw, 17px)', lineHeight: 1.8, marginBottom: 32 }}>
             I'm a B.Tech CSE student passionate about building digital products
             that are both beautiful and functional. I love the intersection of
             design and engineering — where clean code meets thoughtful user
@@ -111,40 +132,30 @@ export default function About() {
             contributing to open source, or sketching UI ideas.
           </p>
 
-          {/* Stats */}
-          <div className="flex gap-10 mb-10 flex-wrap">
+          <div style={{ display: 'flex', gap: 32, marginBottom: 36, flexWrap: 'wrap' }}>
             {[
               { value: 5, suffix: '+', label: 'Projects' },
               { value: 2, suffix: '', label: 'Internships' },
               { value: 26, suffix: "'", label: "B.Tech CSE" },
             ].map((stat, i) => (
-              <div key={i} className="flex flex-col">
-                <span className="font-playfair text-3xl font-black text-accent-amber">
+              <div key={i} style={{ display: 'flex', flexDirection: 'column' }}>
+                <span style={{ fontFamily: '"Playfair Display", serif', fontSize: 28, fontWeight: 900, color: '#F59E0B' }}>
                   <Counter target={stat.value} suffix={stat.suffix} />
                 </span>
-                <span className="font-manrope text-xs text-text-secondary mt-1">
+                <span style={{ fontFamily: 'Manrope, sans-serif', fontSize: 12, color: '#6B7280', marginTop: 4 }}>
                   {stat.label}
                 </span>
               </div>
             ))}
           </div>
 
-          {/* Story Link */}
           <motion.button
-            className="font-manrope text-text-primary font-semibold flex items-center gap-2 group relative"
+            style={{ fontFamily: 'Manrope, sans-serif', color: '#1A1A2E', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 8, background: 'none', border: 'none', cursor: 'pointer', fontSize: 15, padding: 0 }}
             whileHover={{ x: 5 }}
             transition={{ type: 'spring', stiffness: 400 }}
           >
             <span>My Story</span>
-            <span className="text-accent-gold group-hover:translate-x-1 transition-transform duration-200">
-              →
-            </span>
-            <motion.span
-              className="absolute -bottom-1 left-0 h-0.5 bg-accent-gold rounded-full"
-              initial={{ width: 0 }}
-              whileHover={{ width: '100%' }}
-              transition={{ duration: 0.3 }}
-            />
+            <span style={{ color: '#F59E0B', transition: 'transform 0.2s' }}>→</span>
           </motion.button>
         </motion.div>
       </div>
